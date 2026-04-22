@@ -7,6 +7,7 @@ void usage(char *programName) {
     printf("\tadd\n");
     printf("\tsub\n");
     printf("\tmul\n");
+    printf("div\n");
 }
 
 int main(int argc, char* argv[]) {
