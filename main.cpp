@@ -5,6 +5,7 @@ void usage(char *programName) {
     printf("Usage: %s number1 operation number2\n", programName);
     printf("Available operations:\n");
     printf("\tadd\n");
+    printf("\tsub\n");
 }
 
 int main(int argc, char* argv[]) {
@@ -20,6 +21,11 @@ int main(int argc, char* argv[]) {
         if (!strcmp("add", argv[2])) {
             result = number1 + number2;
             printf("%d + %d = %d\n", number1, number2, result);
+            return 0;
+        }
+        else if (!strcmp("sub", argv[2])) {
+            result = number1 - number2;
+            printf("%d - %d = %d\n", number1, number2, result);
             return 0;
         }
         usage(argv[0]);
