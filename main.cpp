@@ -34,14 +34,6 @@ int main(int argc, char* argv[]) {
             printf("%d * %d = %d\n", number1, number2, result);
             return 0;
         }
-        else if (!strcmp("div", argv[2])) {
-            if (number2 == 0) {
-                printf("Error: division by 0\n");
-                return 1;
-            }
-            printf("%d / %d = %.2f\n", number1, number2, (float) number1 / number2);
-            return 0;
-        }
         usage(argv[0]);
     }
     return 0;
