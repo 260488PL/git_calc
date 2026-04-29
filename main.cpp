@@ -8,8 +8,8 @@ void usage(char *programName) {
     printf("\tsub\n");
     printf("\tmul\n");
     printf("\tdivide\n");
+    printf("\tmod\n");
 }
-
 
 int main(int argc, char* argv[]) {
 
@@ -39,6 +39,15 @@ int main(int argc, char* argv[]) {
         if (!strcmp("divide", argv[2])) {
             result = number1 / number2;
             printf("%d / %d = %d\n", number1, number2, result);
+            return 0;
+        }
+        else if (!strcmp("mod", argv[2])) {
+            if (number2 == 0) {
+                printf("Error: division by 0\n");
+                return 1;
+            }
+            result = number1 % number2;
+            printf("%d %% %d = %d\n", number1, number2, result);
             return 0;
         }
         usage(argv[0]);
