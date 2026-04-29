@@ -1,5 +1,6 @@
 #include <iostream>
 #include <cstring>
+#include <math.h>
 
 void usage(char *programName) {
     printf("Usage: %s number1 operation number2\n", programName);
@@ -36,7 +37,7 @@ int main(int argc, char* argv[]) {
             printf("%d * %d = %d\n", number1, number2, result);
             return 0;
         }
-        if (!strcmp("divide", argv[2])) {
+        else if (!strcmp("divide", argv[2])) {
             result = number1 / number2;
             printf("%d / %d = %d\n", number1, number2, result);
             return 0;
@@ -49,6 +50,14 @@ int main(int argc, char* argv[]) {
             result = number1 % number2;
             printf("%d %% %d = %d\n", number1, number2, result);
             return 0;
+        }
+        else if (!strcmp("root", argv[2])) {
+            if (number1 < 0) {
+                printf("Error: division by 0\n");
+                return 1;
+            }
+            result = number1^(1/number2);
+            printf("root of(%d) = %.2f\n", number1, (float)result);
         }
         usage(argv[0]);
     }
