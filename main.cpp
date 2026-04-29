@@ -1,5 +1,6 @@
 #include <iostream>
 #include <cstring>
+#include <math.h>
 
 void usage(char *programName) {
     printf("Usage: %s number1 operation number2\n", programName);
@@ -9,6 +10,7 @@ void usage(char *programName) {
     printf("\tmul\n");
     printf("\tdivide\n");
     printf("\tmod\n");
+    printf("\tpower\n");
 }
 
 int main(int argc, char* argv[]) {
@@ -48,6 +50,11 @@ int main(int argc, char* argv[]) {
             }
             result = number1 % number2;
             printf("%d %% %d = %d\n", number1, number2, result);
+            return 0;
+        }
+        if (!strcmp("power", argv[2])) {
+            result = pow(number1, number2);
+            printf("%d ^ %d = %d\n", number1, number2, result);
             return 0;
         }
         usage(argv[0]);
